@@ -18,11 +18,13 @@ jobs:
           echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gl.tar.gz" | sha256sum -c -
           tar -xzf gl.tar.gz -C "$RUNNER_TEMP" gitleaks
           rm gl.tar.gz
-      - name: Scan new commits
+      - name: Scan new commits, or all history when run by hand
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            RANGE="--all"
+          elif [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
             RANGE="$BASE..HEAD"
           else
             RANGE="-1 HEAD"
