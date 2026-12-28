@@ -26,5 +26,7 @@ jobs:
     uses: vikasdubeyyy/.github/.github/workflows/gitleaks.yml@<commit-sha>
 ```
 
+A push or pull request scans only the new commits. Running the workflow by hand scans all history.
+
 The check is then reported as `secrets / scan`, not `scan`. In a repo whose branch rules require
 `scan`, change the rule at the same time, or pull requests will wait for a check that never runs.
